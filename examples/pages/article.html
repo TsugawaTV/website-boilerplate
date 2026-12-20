@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026年のWebサイト制作で押さえるべき5つの基本 | {{SITE_NAME}}</title>
+  <meta name="description" content="フレームワークに頼らず、素のHTML・CSS・最小限のJavaScriptで高速かつ保守しやすいWebサイトを作るための5つの基本ポイントを解説します。">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+
+  <!-- 本番サイトへ流用する際は "/assets/css/..." に変更してください -->
+  <link rel="stylesheet" href="../../template/assets/css/reset.css">
+  <link rel="stylesheet" href="../../template/assets/css/tokens.css">
+  <link rel="stylesheet" href="../../template/assets/css/style.css">
+  <script src="../../template/assets/js/main.js" defer></script>
+
+  <link rel="canonical" href="{{SITE_URL}}/articles/web-basics-2026/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="{{AUTHOR_NAME}}">
+  <link rel="icon" href="../../template/assets/img/icon.svg" type="image/svg+xml">
+
+  <!-- 記事ページでは og:type を "article" にする -->
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="{{SITE_NAME}}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2026年のWebサイト制作で押さえるべき5つの基本 | {{SITE_NAME}}">
+  <meta property="og:description" content="フレームワークに頼らず、素のHTML・CSS・最小限のJavaScriptで高速かつ保守しやすいWebサイトを作るための5つの基本ポイントを解説します。">
+  <meta property="og:url" content="{{SITE_URL}}/articles/web-basics-2026/">
+  <meta property="og:image" content="{{SITE_URL}}/assets/img/ogp.jpg">
+  <meta property="og:image:alt" content="2026年のWebサイト制作の基本をまとめたアイキャッチ画像">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- 記事ページ向け JSON-LD（Article + BreadcrumbList） -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "{{SITE_URL}}/articles/web-basics-2026/#article",
+        "headline": "2026年のWebサイト制作で押さえるべき5つの基本",
+        "description": "フレームワークに頼らず、素のHTML・CSS・最小限のJavaScriptで高速かつ保守しやすいWebサイトを作るための5つの基本ポイントを解説します。",
+        "image": ["{{SITE_URL}}/assets/img/ogp.jpg"],
+        "datePublished": "2026-12-20T09:00:00+09:00",
+        "dateModified": "2026-12-20T09:00:00+09:00",
+        "inLanguage": "ja",
+        "author": {
+          "@type": "Person",
+          "name": "{{AUTHOR_NAME}}",
+          "url": "{{SITE_URL}}/profile/"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "{{SITE_URL}}/#organization",
+          "name": "{{ORGANIZATION_NAME}}",
+          "logo": "{{SITE_URL}}/assets/img/logo.svg"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "{{SITE_URL}}/" },
+          { "@type": "ListItem", "position": 2, "name": "記事一覧", "item": "{{SITE_URL}}/articles/" },
+          { "@type": "ListItem", "position": 3, "name": "2026年のWebサイト制作で押さえるべき5つの基本" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- 記事ページ固有の拡張スタイル（@layer components に追加することで基本設計と衝突しない） -->
+  <style>
+    @layer components {
+      .breadcrumb {
+        padding-block: var(--space-md) 0;
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+      }
+
+      .breadcrumb ol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .breadcrumb li + li::before {
+        content: "/";
+        margin-inline-end: var(--space-xs);
+        color: var(--color-border);
+      }
+
+      .article {
+        padding-block: var(--space-xl) var(--space-2xl);
+      }
+
+      .article__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-md);
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+      }
+
+      .article__toc {
+        padding: var(--space-lg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: var(--color-bg-muted);
+      }
+
+      .article__toc h2 {
+        font-size: var(--text-base);
+        margin-block-end: var(--space-sm);
+      }
+
+      .article__toc ol {
+        margin: 0;
+        padding-inline-start: 1.25rem;
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .article__body > * + * {
+        margin-block-start: var(--space-lg);
+      }
+
+      .article__body h2 {
+        margin-block-start: var(--space-xl);
+        padding-block-end: var(--space-xs);
+        border-block-end: 2px solid var(--color-border);
+      }
+
+      .article__body blockquote {
+        padding: var(--space-md) var(--space-lg);
+        border-inline-start: 4px solid var(--color-brand);
+        background-color: var(--color-bg-muted);
+        border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        color: var(--color-text-muted);
+      }
+
+      .callout {
+        padding: var(--space-md) var(--space-lg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: var(--color-brand-subtle);
+      }
+
+      .author-box {
+        margin-block-start: var(--space-xl);
+        padding: var(--space-lg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+        display: grid;
+        gap: var(--space-xs);
+      }
+
+      .author-box__label {
+        font-size: var(--text-sm);
+        font-weight: 700;
+        color: var(--color-brand);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="../../template/index.html">{{SITE_NAME}}</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+        <span class="nav-toggle__label">メニュー</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list">
+          <li><a href="../../template/index.html">ホーム</a></li>
+          <li><a href="./article.html" aria-current="page">記事サンプル</a></li>
+          <li><a href="./landing-page.html">LPサンプル</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- パンくずリスト（画面表示と JSON-LD の内容を一致させる） -->
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <div class="container container--narrow">
+        <ol>
+          <li><a href="../../template/index.html">ホーム</a></li>
+          <li><a href="#">記事一覧</a></li>
+          <li aria-current="page">2026年のWebサイト制作で押さえるべき5つの基本</li>
+        </ol>
+      </div>
+    </nav>
+
+    <article class="article">
+      <div class="container container--narrow stack">
+        <header class="stack">
+          <div class="article__meta">
+            <span>公開日: <time datetime="2026-12-20">2026年12月20日</time></span>
+            <span>更新日: <time datetime="2026-12-20">2026年12月20日</time></span>
+            <span>カテゴリ: Web制作の基本</span>
+          </div>
+          <h1>2026年のWebサイト制作で押さえるべき5つの基本</h1>
+          <p class="hero__lead">
+            複雑なアプリ開発フレームワークを使わなくても、標準化された HTML と CSS を正しく組み合わせるだけで、
+            高速で壊れにくい商用品質のWebサイトを構築できます。
+          </p>
+        </header>
+
+        <!-- 目次 -->
+        <nav class="article__toc" aria-label="この記事の目次">
+          <h2>この記事の目次</h2>
+          <ol>
+            <li><a href="#sec-1">意味のあるHTML構造を先に決める</a></li>
+            <li><a href="#sec-2">CSS変数と@layerで崩れない土台を作る</a></li>
+            <li><a href="#sec-3">画像はサイズ明示と次世代フォーマットが基本</a></li>
+          </ol>
+        </nav>
+
+        <!-- 記事本文 -->
+        <div class="article__body">
+          <h2 id="sec-1">1. 意味のあるHTML構造を先に決める</h2>
+          <p>
+            デザインを作り込む前に、まず文章の見出し階層（<code>&lt;h1&gt;</code> → <code>&lt;h2&gt;</code> → <code>&lt;h3&gt;</code>）と
+            領域タグ（<code>&lt;article&gt;</code>・<code>&lt;nav&gt;</code>・<code>&lt;aside&gt;</code>）を整えることが最も効果的です。
+          </p>
+
+          <blockquote>
+            <p>正しいマークアップは、検索エンジン・スクリーンリーダー・生成AIのすべてに対する共通言語になります。</p>
+          </blockquote>
+
+          <h2 id="sec-2">2. CSS変数と@layerで崩れない土台を作る</h2>
+          <p>
+            色や余白のルールを <code>tokens.css</code> に集約しておくと、後からブランドカラーを変えたいときも数行の編集でサイト全体に反映できます。
+          </p>
+
+          <div class="callout">
+            <p><strong>ポイント：</strong>ページ固有のスタイルは <code>@layer components</code> に追加すると、リセットCSSや基本スタイルと競合しません。</p>
+          </div>
+
+          <h2 id="sec-3">3. 画像はサイズ明示と次世代フォーマットが基本</h2>
+          <p>
+            写真や図版を載せるときは <code>&lt;figure&gt;</code> と <code>&lt;figcaption&gt;</code> を使うと、画像とキャプションの関係が明確になります。
+            実運用では <code>width</code>・<code>height</code>・<code>alt</code> を必ず指定してください。
+          </p>
+        </div>
+
+        <!-- 著者プロフィール（補足情報は aside） -->
+        <aside class="author-box" aria-label="この記事を書いた人">
+          <span class="author-box__label">この記事を書いた人</span>
+          <strong>{{AUTHOR_NAME}}</strong>
+          <p>Webサイト設計・デザイン・フロントエンド標準化をテーマに、長く運用できるサイト制作を発信しています。</p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <nav aria-label="フッターナビゲーション">
+        <ul class="site-footer__links">
+          <li><a href="../../template/index.html">トップへ戻る</a></li>
+          <li><a href="./landing-page.html">LPサンプルを見る</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__copy">&copy; {{START_YEAR}}&ndash;<span data-current-year>2026</span> {{SITE_NAME}}</p>
+    </div>
+  </footer>
+</body>
+</html>

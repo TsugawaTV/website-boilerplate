@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webサイト制作支援プラン | {{SITE_NAME}}</title>
+  <meta name="description" content="シンプルで高速、運用しやすい商用品質のWebサイトを最短3週間で構築するサービス紹介ページのサンプルです。">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+
+  <!-- 本番サイトへ流用する際は "/assets/css/..." に変更してください -->
+  <link rel="stylesheet" href="../../template/assets/css/reset.css">
+  <link rel="stylesheet" href="../../template/assets/css/tokens.css">
+  <link rel="stylesheet" href="../../template/assets/css/style.css">
+  <script src="../../template/assets/js/main.js" defer></script>
+
+  <link rel="canonical" href="{{SITE_URL}}/lp/">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="icon" href="../../template/assets/img/icon.svg" type="image/svg+xml">
+
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="{{SITE_NAME}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Webサイト制作支援プラン | {{SITE_NAME}}">
+  <meta property="og:description" content="シンプルで高速、運用しやすい商用品質のWebサイトを最短3週間で構築するサービス紹介ページのサンプルです。">
+  <meta property="og:url" content="{{SITE_URL}}/lp/">
+  <meta property="og:image" content="{{SITE_URL}}/assets/img/ogp.jpg">
+  <meta property="og:image:alt" content="Webサイト制作支援プランの紹介画像">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- LP固有の拡張スタイル -->
+  <style>
+    @layer components {
+      .steps {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: var(--space-lg);
+        counter-reset: step;
+      }
+
+      .steps li {
+        counter-increment: step;
+        padding: var(--space-lg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+        display: grid;
+        gap: var(--space-xs);
+        align-content: start;
+      }
+
+      .steps li::before {
+        content: "STEP 0" counter(step);
+        font-size: var(--text-sm);
+        font-weight: 700;
+        color: var(--color-brand);
+      }
+
+      .price-card {
+        display: grid;
+        align-content: start;
+        gap: var(--space-md);
+        padding: var(--space-xl) var(--space-lg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+      }
+
+      .price-card--featured {
+        border: 2px solid var(--color-brand);
+        box-shadow: var(--shadow-md);
+      }
+
+      .price-card__amount {
+        font-size: var(--text-2xl);
+        font-weight: 700;
+        line-height: 1.2;
+      }
+
+      .price-card__amount small {
+        font-size: var(--text-sm);
+        font-weight: 400;
+        color: var(--color-text-muted);
+      }
+
+      .price-card__list {
+        margin: 0;
+        padding-inline-start: 1.2rem;
+        display: grid;
+        gap: var(--space-xs);
+        color: var(--color-text-muted);
+      }
+
+      /* アクセシブルなフォーム部品 */
+      .form {
+        display: grid;
+        gap: var(--space-md);
+      }
+
+      .form__field {
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .form__field label {
+        font-size: var(--text-sm);
+        font-weight: 700;
+      }
+
+      .form__field input,
+      .form__field textarea {
+        width: 100%;
+        padding: 0.7rem 0.9rem;
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-sm);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+      }
+
+      /* ネイティブ HTML <dialog> モーダル（外部ライブラリ不要） */
+      .modal {
+        max-width: min(92vw, 32rem);
+        padding: var(--space-xl);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        background-color: var(--color-surface);
+        color: var(--color-text);
+        box-shadow: var(--shadow-md);
+      }
+
+      .modal::backdrop {
+        background-color: rgb(15 23 42 / 0.6);
+        backdrop-filter: blur(2px);
+      }
+
+      .modal__actions {
+        margin-block-start: var(--space-lg);
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--space-sm);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへ移動</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="../../template/index.html">{{SITE_NAME}}</a>
+      <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="メニューを開く">
+        <span class="nav-toggle__label">メニュー</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list">
+          <li><a href="#flow">導入の流れ</a></li>
+          <li><a href="#pricing">料金プラン</a></li>
+          <li><a href="#inquiry">無料相談</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ヒーロー -->
+    <section class="hero">
+      <div class="container stack">
+        <p class="hero__eyebrow">小規模事業者・個人ブランド向け</p>
+        <h1 class="hero__title">軽くて壊れないWebサイトを、最短3週間で。</h1>
+        <p class="hero__lead">
+          複雑なCMSやプラグイン更新に悩まされない、2026年基準のクリーンな静的Webサイトを構築します。
+          SEO・表示速度・スマホ対応・セキュリティまで最初から標準装備。
+        </p>
+        <div class="hero__actions">
+          <a class="button" href="#inquiry">無料で相談してみる</a>
+          <button type="button" class="button button--secondary" data-open-modal="sample-modal">
+            制作実績の概要を見る（モーダル例）
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 導入の流れ（順序に意味があるので ol を使用） -->
+    <section id="flow" class="section section--muted">
+      <div class="container stack">
+        <header class="section__header">
+          <h2>公開までの3ステップ</h2>
+          <p>専門用語を使わず、目的の整理から公開後の運用チェックまで伴走します。</p>
+        </header>
+
+        <ol class="steps">
+          <li>
+            <h3>ヒアリング ＆ 構成設計</h3>
+            <p>ターゲット顧客とゴールを整理し、必要なページ構成と文章の骨子を固めます。</p>
+          </li>
+          <li>
+            <h3>デザイン ＆ コーディング</h3>
+            <p>ブランドカラーを反映したデザイントークンと、高速・軽量なHTML/CSSで実装します。</p>
+          </li>
+          <li>
+            <h3>品質チェック ＆ 公開</h3>
+            <p>SEO・OGP・スマホ実機・Lighthouse をチェックリストで確認し、本番公開します。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 料金プラン -->
+    <section id="pricing" class="section">
+      <div class="container stack">
+        <header class="section__header">
+          <h2>シンプルな料金プラン</h2>
+          <p>後から隠れた保守費が膨らまない、明瞭な買い切りベースの構成例です。</p>
+        </header>
+
+        <div class="grid">
+          <article class="price-card">
+            <h3>スターター（1ページLP）</h3>
+            <p class="price-card__amount">¥150,000 <small>（税込）</small></p>
+            <ul class="price-card__list">
+              <li>1ページ構成（LP / 店舗紹介向け）</li>
+              <li>スマホ最適化・OGP・基本SEO設定</li>
+              <li>Cloudflare Pages 等への公開設定</li>
+            </ul>
+            <a class="button button--secondary" href="#inquiry">このプランを相談する</a>
+          </article>
+
+          <article class="price-card price-card--featured">
+            <h3>スタンダード（5ページ前後）</h3>
+            <p class="price-card__amount">¥320,000 <small>（税込）</small></p>
+            <ul class="price-card__list">
+              <li>トップ＋下層4ページ＋404ページ</li>
+              <li>構造化データ（JSON-LD）設計</li>
+              <li>お問い合わせフォーム連携・GA4初期設定</li>
+            </ul>
+            <a class="button" href="#inquiry">このプランを相談する</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- お問い合わせフォーム例（静的サイトでは action に Formspree / Web3Forms 等を指定） -->
+    <section id="inquiry" class="section section--muted">
+      <div class="container container--narrow stack">
+        <header class="section__header">
+          <h2>無料相談・お問い合わせ</h2>
+          <p>通常2営業日以内にご返信します。（※これはフォーム記述例です。実運用時は外部フォームサービスの送信先を設定してください）</p>
+        </header>
+
+        <form class="form" action="#" method="post">
+          <div class="form__field">
+            <label for="contact-name">お名前（必須）</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="form__field">
+            <label for="contact-email">メールアドレス（必須）</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="form__field">
+            <label for="contact-message">ご相談内容（必須）</label>
+            <textarea id="contact-message" name="message" rows="5" required></textarea>
+          </div>
+
+          <div>
+            <button type="submit" class="button">送信する（デモ）</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ネイティブ HTML <dialog> モーダル（Escキー閉じ・背景クリック・フォーカス管理をブラウザが標準提供） -->
+  <dialog id="sample-modal" class="modal" aria-labelledby="modal-title">
+    <h2 id="modal-title">ネイティブ &lt;dialog&gt; モーダルの実例</h2>
+    <p>
+      HTML 標準の <code>&lt;dialog&gt;</code> 要素を使うと、外部ライブラリなしで
+      <code>Esc</code> キーによるクローズや背景の半透明マスク（<code>::backdrop</code>）まで綺麗に実装できます。
+    </p>
+    <div class="modal__actions">
+      <form method="dialog">
+        <button type="submit" class="button">閉じる</button>
+      </form>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <nav aria-label="フッターナビゲーション">
+        <ul class="site-footer__links">
+          <li><a href="../../template/index.html">トップへ戻る</a></li>
+          <li><a href="./article.html">記事サンプルを見る</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__copy">&copy; {{START_YEAR}}&ndash;<span data-current-year>2026</span> {{SITE_NAME}}</p>
+    </div>
+  </footer>
+
+  <!-- このLPサンプル専用の最小スクリプト（dialog 開閉・デモフォーム抑止） -->
+  <script>
+    (() => {
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        const dialog = document.getElementById(btn.dataset.openModal);
+        if (!dialog) return;
+        btn.addEventListener('click', () => dialog.showModal());
+        dialog.addEventListener('click', (e) => {
+          if (e.target === dialog) dialog.close();
+        });
+      });
+
+      const demoForm = document.querySelector('form.form');
+      if (demoForm) {
+        demoForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('これはサンプルフォームです。本番公開時は Formspree 等の送信先を設定してください。');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

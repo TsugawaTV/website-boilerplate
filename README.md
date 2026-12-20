@@ -6,6 +6,25 @@ Webアプリケーションではなく、**「優良なWebサイト」**（コ�
 
 ---
 
+## Webサイト構築の参考書（`docs/`）— まずはここから
+
+非エンジニアでも「なぜこのコードを書くのか」を理解しながら商用品質のサイトを作れるよう、章立てでまとめています。
+
+1. [01. クイックスタート：雛形から最初の1ページを作るまで](./docs/01-quickstart.md)
+2. [02. `<head>` の意味・SEO・OGP・AI時代対策](./docs/02-head-seo-ai.md)
+3. [03. 正しいHTML構造・画像最適化・アクセシビリティ](./docs/03-html-and-a11y.md)
+4. [04. CSS設計・デザイントークン・ダークモード](./docs/04-css-design-system.md)
+5. [05. 表示速度（Core Web Vitals）とセキュリティの基礎](./docs/05-performance-security.md)
+6. [06. 公開先の選び方・ドメイン・計測・法務の基本](./docs/06-hosting-and-ops.md)
+7. [商用公開・納品前の最終チェックリスト](./docs/checklist.md)
+
+### すぐ使える雛形 ＆ 実践サンプル
+- **本番用スターター雛形**：[`template/`](./template/)（[ホスティング別サーバー設定](./template/server/README.md)）
+- **ページ構成サンプル**：[記事ページ](./examples/pages/article.html) / [LP・サービス紹介](./examples/pages/landing-page.html)（[解説](./examples/pages/README.md)）
+- **構造化データ（JSON-LD）コピペ集**：[examples/structured-data/README.md](./examples/structured-data/README.md)
+
+---
+
 ## このリポジトリの設計方針
 
 1. **ビルドツール不要・依存ゼロ（Zero Build / Zero Dependency）**
@@ -15,7 +34,7 @@ Webアプリケーションではなく、**「優良なWebサイト」**（コ�
    - CSS `@layer`、CSS 変数（デザイントークン）、`clamp()` レスポンシブ、`color-scheme`（ライト／ダーク自動対応）、`:focus-visible`、ネイティブ `<details name="...">` アコーディオン、MPA View Transitions（`@view-transition`）、JSON-LD 構造化データ（`@graph`）などを最初から組み込んでいます。
 3. **「動く雛形」と「参考書」の分離**
    - 本番にアップロードすべきファイルは `template/` に集約しています。
-   - 解説や実例集（順次拡充）を別フォルダに分けることで、不要なファイルを本番サーバーへ誤って公開する事故を防ぎます。
+   - 解説や実例集を別フォルダに分けることで、不要なファイルを本番サーバーへ誤って公開する事故を防ぎます。
 
 ---
 
@@ -63,21 +82,7 @@ Webアプリケーションではなく、**「優良なWebサイト」**（コ�
 
 ---
 
-## Webサイト構築の参考書（`docs/`）
-
-非エンジニアでも「なぜこのコードを書くのか」を理解しながら商用品質のサイトを作れるよう、章立てでまとめています。
-
-1. [01. クイックスタート：雛形から最初の1ページを作るまで](./docs/01-quickstart.md)
-2. [02. `<head>` の意味・SEO・OGP・AI時代対策](./docs/02-head-seo-ai.md)
-3. [03. 正しいHTML構造・画像最適化・アクセシビリティ](./docs/03-html-and-a11y.md)
-4. [04. CSS設計・デザイントークン・ダークモード](./docs/04-css-design-system.md)
-5. [05. 表示速度（Core Web Vitals）とセキュリティの基礎](./docs/05-performance-security.md)
-6. [06. 公開先の選び方・ドメイン・計測・法務の基本](./docs/06-hosting-and-ops.md)
-7. [商用公開・納品前の最終チェックリスト](./docs/checklist.md)
-
----
-
-## ファイル構成と役割（現在）
+## ファイル構成と役割
 
 ```text
 .
@@ -105,15 +110,30 @@ Webアプリケーションではなく、**「優良なWebサイト」**（コ�
 │       ├── _redirects               # Cloudflare Pages / Netlify 向けリダイレクト設定例
 │       └── vercel.json              # Vercel 向け設定（cleanUrls・セキュリティ・キャッシュ）
 ├── examples/                        # 実践サンプル集
+│   ├── pages/                       # 記事ページ・LPの実践HTMLサンプル
 │   └── structured-data/             # 用途別 JSON-LD コピペ集（Organization / Article / LocalBusiness / FAQ / パンくず）
-└── docs/                            # ★ 非エンジニア＆個人向け「Webサイト構築の参考書」
-    ├── 01-quickstart.md             # 雛形のコピー〜最初の1ページ作成手順
-    ├── 02-head-seo-ai.md            # <head>の意味・SEO・OGP・構造化データ・AI対策
-    ├── 03-html-and-a11y.md          # セマンティックHTML・画像最適化・アクセシビリティ
-    ├── 04-css-design-system.md      # デザイントークン・@layer・タイポグラフィ・ダークモード
-    ├── 05-performance-security.md   # Core Web Vitals・軽量化・セキュリティヘッダ
-    ├── 06-hosting-and-ops.md        # 公開先の選び方・フォーム・計測・法務ページ
-    └── checklist.md                 # 商用公開・納品前の最終チェックリスト
+├── docs/                            # ★ 非エンジニア＆個人向け「Webサイト構築の参考書」
+│   ├── 01-quickstart.md             # 雛形のコピー〜最初の1ページ作成手順
+│   ├── 02-head-seo-ai.md            # <head>の意味・SEO・OGP・構造化データ・AI対策
+│   ├── 03-html-and-a11y.md          # セマンティックHTML・画像最適化・アクセシビリティ
+│   ├── 04-css-design-system.md      # デザイントークン・@layer・タイポグラフィ・ダークモード
+│   ├── 05-performance-security.md   # Core Web Vitals・軽量化・セキュリティヘッダ
+│   ├── 06-hosting-and-ops.md        # 公開先の選び方・フォーム・計測・法務ページ
+│   └── checklist.md                 # 商用公開・納品前の最終チェックリスト
+├── scripts/
+│   └── validate.py                  # HTML・JSON・XML・JS・Markdownリンクの依存ゼロ検証スクリプト
+└── .github/workflows/
+    └── validate.yml                 # Push / PR 時の自動品質チェック（GitHub Actions）
+```
+
+---
+
+## 品質チェック（ローカル＆CI）
+
+リポジトリ内の HTML 基本構造・JSON-LD・XML・JS 構文・ドキュメント内リンク切れは、依存パッケージなしで一括検証できます（GitHub への Push / PR 時にも自動実行されます）。
+
+```bash
+python3 scripts/validate.py
 ```
 
 ---
@@ -123,4 +143,4 @@ Webアプリケーションではなく、**「優良なWebサイト」**（コ�
 - [x] **Phase 1: コア雛形の完成（MVP）** — `template/` 一式と `README.md` クイックスタートの整備
 - [x] **Phase 2: サーバー設定の近代化 ＆ 構造化データ集** — `.htaccess` の2026年版刷新、静的ホスティング設定（`_headers` / `_redirects` / `vercel.json`）、`examples/structured-data/` 整備
 - [x] **Phase 3: 非エンジニア向け「参考書」執筆** — `docs/` 各章（`<head>`・SEO・HTML・CSS・表示速度・セキュリティ・公開手順）＆ 公開前チェックリスト
-- [ ] **Phase 4: 実践サンプル ＆ 運用整備** — LP・記事ページ実例（`examples/pages/`）、HTML品質チェック自動化
+- [x] **Phase 4: 実践サンプル ＆ 運用整備** — LP・記事ページ実例（`examples/pages/`）、HTML・JSON・リンク品質チェック自動化（`scripts/validate.py` + GitHub Actions）
