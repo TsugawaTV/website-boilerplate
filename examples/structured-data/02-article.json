@@ -1,0 +1,51 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "{{PAGE_URL}}#article",
+      "mainEntityOfPage": {
+        "@id": "{{PAGE_URL}}#webpage"
+      },
+      "headline": "{{ARTICLE_TITLE}}",
+      "description": "{{PAGE_DESCRIPTION}}",
+      "image": [
+        "{{SITE_URL}}/assets/img/article-eyecatch.jpg"
+      ],
+      "datePublished": "2026-12-20T09:00:00+09:00",
+      "dateModified": "2026-12-20T09:00:00+09:00",
+      "inLanguage": "ja",
+      "author": {
+        "@type": "Person",
+        "name": "{{AUTHOR_NAME}}",
+        "url": "{{SITE_URL}}/profile/"
+      },
+      "publisher": {
+        "@id": "{{SITE_URL}}/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "{{PAGE_URL}}#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "{{SITE_URL}}/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "記事一覧",
+          "item": "{{SITE_URL}}/articles/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "{{ARTICLE_TITLE}}"
+        }
+      ]
+    }
+  ]
+}

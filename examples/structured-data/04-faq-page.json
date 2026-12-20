@@ -1,0 +1,22 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "相談や見積もりは無料ですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい、初回のご相談とお見積もりは無料です。お問い合わせフォームまたはメールよりご連絡ください。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "制作期間の目安はどのくらいですか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "小規模なコーポレートサイトやLPの場合、素材が揃ってから約3〜4週間が目安です。"
+      }
+    }
+  ]
+}

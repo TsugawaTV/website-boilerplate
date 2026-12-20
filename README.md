@@ -55,7 +55,10 @@ Webアプリケーションではなく、**「優良なWebサイト」**（コ�
 - `/icon-192.png`・`/icon-512.png`・`/icon-512-maskable.png`（`site.webmanifest` 用）
 - `/assets/img/ogp.jpg`（1200×630px、SNSシェア用画像）
 
-### 5. ブラウザで確認する
+### 5. 公開先に合うサーバー設定を選ぶ
+`template/server/README.md` を参照し、公開先のホスティング環境（レンタルサーバー / Cloudflare Pages / Netlify / Vercel）に合う設定ファイルだけをルートへ配置します。
+
+### 6. ブラウザで確認する
 `template/index.html` をブラウザで開くだけでレイアウトと動作を確認できます（下層ページや `404.html` のルート相対パスを確認する場合は、簡易ローカルサーバーやホスティングのプレビュー環境を利用してください）。
 
 ---
@@ -65,22 +68,30 @@ Webアプリケーションではなく、**「優良なWebサイト」**（コ�
 ```text
 .
 ├── README.md                        # このファイル（全体ガイド・クイックスタート）
-└── template/                        # ★ そのまま本番に使えるWebサイト雛形
-    ├── index.html                   # 2026年版ベースHTML（SEO・OGP・JSON-LD・a11y対応）
-    ├── 404.html                     # 404エラーページ雛形（ルート相対パス・noindex設定済み）
-    ├── site.webmanifest             # PWA / ホーム画面追加用マニフェスト（any/maskable分離）
-    ├── robots.txt                   # 検索エンジン & AIクローラー制御テンプレート
-    ├── sitemap.xml                  # 最小サイトマップ雛形
-    ├── humans.txt                   # 制作者クレジット雛形
-    └── assets/
-        ├── css/
-        │   ├── reset.css            # @layer 宣言 + 2026年版モダンCSSリセット
-        │   ├── tokens.css           # 色・フォント・余白・ダークモードのデザイントークン
-        │   └── style.css            # レイアウト・UI部品・View Transitions・印刷対応
-        ├── js/
-        │   └── main.js              # 依存ゼロの最小JS（年号更新・アクセシブルメニュー開閉）
-        └── img/
-            └── icon.svg             # ライト／ダーク自動対応SVGファビコン（差し替え用）
+├── template/                        # ★ そのまま本番に使えるWebサイト雛形
+│   ├── index.html                   # 2026年版ベースHTML（SEO・OGP・JSON-LD・a11y対応）
+│   ├── 404.html                     # 404エラーページ雛形（ルート相対パス・noindex設定済み）
+│   ├── site.webmanifest             # PWA / ホーム画面追加用マニフェスト（any/maskable分離）
+│   ├── robots.txt                   # 検索エンジン & AIクローラー制御テンプレート
+│   ├── sitemap.xml                  # 最小サイトマップ雛形
+│   ├── humans.txt                   # 制作者クレジット雛形
+│   ├── assets/
+│   │   ├── css/
+│   │   │   ├── reset.css            # @layer 宣言 + 2026年版モダンCSSリセット
+│   │   │   ├── tokens.css           # 色・フォント・余白・ダークモードのデザイントークン
+│   │   │   └── style.css            # レイアウト・UI部品・View Transitions・印刷対応
+│   │   ├── js/
+│   │   │   └── main.js              # 依存ゼロの最小JS（年号更新・アクセシブルメニュー開閉）
+│   │   └── img/
+│   │       └── icon.svg             # ライト／ダーク自動対応SVGファビコン（差し替え用）
+│   └── server/                      # ホスティング別サーバー設定（使う環境分だけルートへ配置）
+│       ├── README.md                # ホスティング先ごとの対応表と注意点
+│       ├── apache.htaccess          # 2026年版クリーン .htaccess（レンタルサーバー向け）
+│       ├── _headers                 # Cloudflare Pages / Netlify 向けセキュリティ＆キャッシュ設定
+│       ├── _redirects               # Cloudflare Pages / Netlify 向けリダイレクト設定例
+│       └── vercel.json              # Vercel 向け設定（cleanUrls・セキュリティ・キャッシュ）
+└── examples/                        # 実践サンプル集
+    └── structured-data/             # 用途別 JSON-LD コピペ集（Organization / Article / LocalBusiness / FAQ / パンくず）
 ```
 
 ---
@@ -88,6 +99,6 @@ Webアプリケーションではなく、**「優良なWebサイト」**（コ�
 ## 整備ロードマップ
 
 - [x] **Phase 1: コア雛形の完成（MVP）** — `template/` 一式と `README.md` クイックスタートの整備
-- [ ] **Phase 2: サーバー設定の近代化 ＆ 構造化データ集** — `.htaccess` の2026年版刷新、静的ホスティング設定（`_headers` / `vercel.json`）、`examples/structured-data/` 整備
+- [x] **Phase 2: サーバー設定の近代化 ＆ 構造化データ集** — `.htaccess` の2026年版刷新、静的ホスティング設定（`_headers` / `_redirects` / `vercel.json`）、`examples/structured-data/` 整備
 - [ ] **Phase 3: 非エンジニア向け「参考書」執筆** — `docs/` 各章（`<head>`・SEO・HTML・CSS・表示速度・セキュリティ・公開手順）＆ 公開前チェックリスト
 - [ ] **Phase 4: 実践サンプル ＆ 運用整備** — LP・記事ページ実例（`examples/pages/`）、HTML品質チェック自動化

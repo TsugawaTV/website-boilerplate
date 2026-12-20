@@ -1,0 +1,165 @@
+# ==============================================================================
+# Apache .htaccess（2026年版・静的Webサイト標準テンプレート）
+#
+# 使い方:
+#   このファイルをサイトルート（index.html と同じ階層）に ".htaccess" として配置します。
+#   ※ Apache 2.4 以降（エックスサーバー・ConoHa WING・さくら・ロリポップ等）を想定
+#   ※ レンタルサーバーによっては一部ディレクティブが制限され 500 エラーになる場合があります。
+#      その際は該当ブロックをコメントアウトして切り分けてください。
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. 文字コード・MIMEタイプ（AVIF / WebP / WOFF2 / webmanifest 等を正しく配信）
+# ------------------------------------------------------------------------------
+AddDefaultCharset utf-8
+
+<IfModule mod_mime.c>
+  AddType application/json              json map
+  AddType application/ld+json           jsonld
+  AddType application/manifest+json     webmanifest
+  AddType application/rss+xml           rss
+  AddType application/atom+xml          atom
+  AddType application/xml               xml
+  AddType application/wasm              wasm
+  AddType text/javascript               js mjs
+  AddType text/vtt                      vtt
+  AddType image/avif                    avif
+  AddType image/webp                    webp
+  AddType image/svg+xml                 svg svgz
+  AddType image/x-icon                  ico
+  AddType font/woff2                    woff2
+  AddType font/woff                     woff
+  AddType video/mp4                     mp4
+  AddType video/webm                    webm
+
+  AddCharset utf-8 .css .js .mjs .json .jsonld .webmanifest .xml .rss .atom .svg .vtt .txt
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 2. カスタムエラーページ
+# ------------------------------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# ------------------------------------------------------------------------------
+# 3. HTTPS リダイレクト（常時SSL化）
+# - サーバー管理画面側で常時SSLリダイレクトを有効にしている場合は重複を避けるためコメントアウト
+# - ローカル開発環境（http://localhost）で使う場合もコメントアウトしてください
+# ------------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 4. セキュリティ対策（ディレクトリ一覧禁止・隠しファイル/バックアップ保護）
+# ------------------------------------------------------------------------------
+<IfModule mod_autoindex.c>
+  Options -Indexes
+</IfModule>
+
+# .git / .env / .htaccess などの隠しファイルへのアクセスを拒否（.well-known はSSL更新等のため許可）
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} "!(^|/)\.well-known/([^./]+./?)+$" [NC]
+  RewriteRule "(^|/)\." - [F]
+</IfModule>
+
+# バックアップ・設定・ログファイルへの直接アクセスを拒否（Apache 2.4+）
+<IfModule mod_authz_core.c>
+  <FilesMatch "(^#.*#|\.(bak|conf|dist|env|ini|log|orig|psd|sh|sql|sw[op])|~)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 5. セキュリティ HTTP ヘッダ（2026年推奨構成）
+# - 旧時代の X-UA-Compatible / X-XSS-Protection は廃止済みのため設定しない
+# ------------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  # MIMEスニッフィング攻撃を防止
+  Header always set X-Content-Type-Options "nosniff"
+
+  # 外部サイト遷移時のリファラ情報漏洩を抑制
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # 他サイトからの <iframe> 埋め込み（クリックジャッキング）を防止
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # 不要なブラウザAPI（カメラ・マイク・位置情報）を明示的に無効化
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # サーバー技術スタックの露出を抑制
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # 【上級・慎重に有効化】HSTS（常時HTTPSをブラウザに記憶させる）
+  # ※ HTTPS での全ページ表示とサブドメインのSSL対応を確認してからコメント解除してください
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+  # 【任意】Content-Security-Policy（外部スクリプト等に合わせて調整が必要）
+  # ※ GTM や Google Fonts を使う場合は許可ドメインを追加してから有効化してください
+  # Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self';"
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 6. テキスト配信の圧縮（Brotli 優先、非対応環境は gzip）
+# ------------------------------------------------------------------------------
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS \
+    text/html text/plain text/css text/javascript text/xml \
+    application/javascript application/json application/ld+json \
+    application/manifest+json application/xml application/rss+xml application/atom+xml \
+    image/svg+xml
+</IfModule>
+
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE \
+      text/html text/plain text/css text/javascript text/xml \
+      application/javascript application/json application/ld+json \
+      application/manifest+json application/xml application/rss+xml application/atom+xml \
+      image/svg+xml
+  </IfModule>
+</IfModule>
+
+# ------------------------------------------------------------------------------
+# 7. キャッシュ制御（ビルドツールなしの静的サイト向け・安全バランス設定）
+# - HTML / JSON / XML は常に最新を確認（更新が即反映される）
+# - CSS / JS は 1日（更新時は style.css?v=20261220 等で即時反映可能）
+# - 画像 / フォントは 1ヶ月
+# ------------------------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                              "access plus 1 day"
+
+  # ページ本体・データ系（更新を即座に反映）
+  ExpiresByType text/html                     "access plus 0 seconds"
+  ExpiresByType application/json              "access plus 0 seconds"
+  ExpiresByType application/ld+json           "access plus 0 seconds"
+  ExpiresByType application/xml               "access plus 0 seconds"
+  ExpiresByType text/xml                      "access plus 0 seconds"
+
+  # マニフェスト・フィード
+  ExpiresByType application/manifest+json     "access plus 1 week"
+  ExpiresByType application/rss+xml           "access plus 1 hour"
+  ExpiresByType application/atom+xml          "access plus 1 hour"
+
+  # CSS / JavaScript（ファイル名にハッシュを付けない運用のため控えめに設定）
+  ExpiresByType text/css                      "access plus 1 day"
+  ExpiresByType text/javascript               "access plus 1 day"
+  ExpiresByType application/javascript        "access plus 1 day"
+
+  # 画像・動画・フォント
+  ExpiresByType image/avif                    "access plus 1 month"
+  ExpiresByType image/webp                    "access plus 1 month"
+  ExpiresByType image/png                     "access plus 1 month"
+  ExpiresByType image/jpeg                    "access plus 1 month"
+  ExpiresByType image/svg+xml                 "access plus 1 month"
+  ExpiresByType image/x-icon                  "access plus 1 week"
+  ExpiresByType video/mp4                     "access plus 1 month"
+  ExpiresByType video/webm                    "access plus 1 month"
+  ExpiresByType font/woff2                    "access plus 1 month"
+  ExpiresByType font/woff                     "access plus 1 month"
+</IfModule>
