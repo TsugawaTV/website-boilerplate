@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- =========================================================================
+       1. 文字コード・ビューポート（必ず <head> の先頭に置く）
+       ========================================================================= -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- =========================================================================
+       2. ページタイトル・概要（SEO・ブラウザタブ・ブックマークで使用）
+       - トップページは「{{SITE_NAME}}」、下層ページは「{{PAGE_TITLE}} | {{SITE_NAME}}」が基本
+       - description は 80〜120文字程度で、ページ内容を簡潔に伝える
+       ========================================================================= -->
+  <title>{{PAGE_TITLE}} | {{SITE_NAME}}</title>
+  <meta name="description" content="{{PAGE_DESCRIPTION}}">
+
+  <!-- =========================================================================
+       3. カラーテーマ（ライト／ダークモード対応）
+       - ライトモード専用にする場合は content="light" に変更し、dark の theme-color を削除
+       ========================================================================= -->
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+
+  <!-- =========================================================================
+       4. Webフォント（必要な場合のみコメント解除）
+       - 初期状態は高速なシステムフォントを使用（LCP改善）
+       - Google Fonts を使う場合は preconnect を直前に置く
+       ========================================================================= -->
+  <!--
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  -->
+
+  <!-- =========================================================================
+       5. スタイルシート（@layer の読み込み順：reset → tokens → style）
+       - 下層ページ（例: /about/index.html）では先頭を "/assets/css/..." に変更する
+       ========================================================================= -->
+  <link rel="stylesheet" href="./assets/css/reset.css">
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- =========================================================================
+       6. JavaScript（defer により HTML 解析をブロックせずに読み込み）
+       - ES Modules を使う場合は defer の代わりに type="module" を使用（要HTTPサーバー）
+       ========================================================================= -->
+  <script src="./assets/js/main.js" defer></script>
+
+  <!-- =========================================================================
+       7. URL正規化・クローラー制御・制作者情報
+       ========================================================================= -->
+  <link rel="canonical" href="{{PAGE_URL}}">
+  <!-- Google Discover 等での大きな画像プレビュー表示を許可 -->
+  <meta name="robots" content="max-image-preview:large">
+  <meta name="author" content="{{AUTHOR_NAME}}">
+  <!-- 制作クレジット（任意・Webの遊び心文化） -->
+  <link rel="author" href="/humans.txt">
+
+  <!-- =========================================================================
+       8. ファビコン・アプリアイコン・マニフェスト（2026年最小推奨セット）
+       - 公開前に /favicon.ico (32x32) と /apple-touch-icon.png (180x180) をルートに配置
+       ========================================================================= -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="./assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+
+  <!-- =========================================================================
+       9. OGP / SNSシェア設定（LINE・X・Facebook・Slack 等で共通利用）
+       - og:image は必ず https:// から始まる絶対URLを指定（推奨 1200x630px）
+       - 記事ページでは og:type を "article" に変更
+       ========================================================================= -->
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="{{SITE_NAME}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{PAGE_TITLE}} | {{SITE_NAME}}">
+  <meta property="og:description" content="{{PAGE_DESCRIPTION}}">
+  <meta property="og:url" content="{{PAGE_URL}}">
+  <meta property="og:image" content="{{SITE_URL}}/assets/img/ogp.jpg">
+  <meta property="og:image:alt" content="{{OGP_IMAGE_ALT}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- X (Twitter) Cards（OGPで代用できない固有設定のみ記述） -->
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Xアカウントがある場合のみコメント解除 -->
+  <!-- <meta name="twitter:site" content="@{{X_USERNAME}}"> -->
+
+  <!-- =========================================================================
+       10. 構造化データ（JSON-LD）
+       - 検索エンジンやAIに「サイト・運営者・ページ」の関係を正確に伝える
+       - 記事・店舗・FAQなどの応用例は examples/structured-data/ を参照
+       ========================================================================= -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{SITE_URL}}/#website",
+        "url": "{{SITE_URL}}/",
+        "name": "{{SITE_NAME}}",
+        "inLanguage": "ja",
+        "publisher": {
+          "@id": "{{SITE_URL}}/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "{{SITE_URL}}/#organization",
+        "url": "{{SITE_URL}}/",
+        "name": "{{ORGANIZATION_NAME}}",
+        "logo": "{{SITE_URL}}/assets/img/logo.svg",
+        "description": "{{ORGANIZATION_DESCRIPTION}}"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "{{PAGE_URL}}#webpage",
+        "url": "{{PAGE_URL}}",
+        "name": "{{PAGE_TITLE}} | {{SITE_NAME}}",
+        "description": "{{PAGE_DESCRIPTION}}",
+        "isPartOf": {
+          "@id": "{{SITE_URL}}/#website"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- =========================================================================
+       11. アクセス解析 / Google Tag Manager（使う場合のみコメント解除）
+       - GTM-XXXXXXX を実際のコンテナIDに書き換える
+       - プライバシーポリシーの整備や必要に応じて Cookie 同意設定も検討する
+       ========================================================================= -->
+  <!--
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  -->
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) — GTM を使う場合のみコメント解除 -->
+  <!--
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  -->
+
+  <!-- キーボード操作・スクリーンリーダー利用者向けのスキップリンク -->
+  <a class="skip-link" href="#main">メインコンテンツへ移動</a>
+
+  <!-- =========================================================================
+       ヘッダー（サイト共通のナビゲーション領域）
+       ========================================================================= -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="./">{{SITE_NAME}}</a>
+
+      <!-- モバイル用メニューボタン（JSで aria-expanded を切り替え） -->
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="メニューを開く"
+      >
+        <span class="nav-toggle__label">メニュー</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
+        <ul class="site-nav__list">
+          <li><a href="./" aria-current="page">ホーム</a></li>
+          <li><a href="#features">特徴</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       メインコンテンツ（1ページに1つだけ配置）
+       ========================================================================= -->
+  <main id="main">
+    <!-- ヒーローセクション（ページで最も重要な見出し h1 を配置） -->
+    <section class="hero">
+      <div class="container stack">
+        <p class="hero__eyebrow">Webサイト制作の2026年スタンダード雛形</p>
+        <h1 class="hero__title">シンプルに始めて、長く愛されるWebサイトをつくる。</h1>
+        <p class="hero__lead">
+          ビルドツールやフレームワークに依存せず、素の HTML・CSS・最小限の JavaScript だけで
+          SEO・アクセシビリティ・表示速度・セキュリティの基本を押さえたサイトを構築できます。
+        </p>
+        <div class="hero__actions">
+          <a class="button" href="#features">基本構造を見る</a>
+          <a class="button button--secondary" href="#faq">使い方を確認する</a>
+        </div>
+
+        <!--
+          【実運用でのメイン画像（LCP画像）の書き方例】
+          - ファーストビューの大きな画像には fetchpriority="high" を付け、loading="lazy" は付けない
+          - レイアウト崩れ（CLS）を防ぐため、必ず width と height を明記する
+          - AVIF / WebP を <picture> で出し分け、未対応環境向けに JPEG/PNG をフォールバック
+
+          <picture>
+            <source srcset="./assets/img/hero.avif" type="image/avif">
+            <source srcset="./assets/img/hero.webp" type="image/webp">
+            <img
+              src="./assets/img/hero.jpg"
+              alt="サービスやブランドを端的に説明する代替テキスト"
+              width="1200"
+              height="675"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </picture>
+        -->
+      </div>
+    </section>
+
+    <!-- 特徴セクション（見出しは h1 → h2 → h3 の階層を守る） -->
+    <section id="features" class="section">
+      <div class="container stack">
+        <header class="section__header">
+          <h2>この雛形に組み込まれている基本設計</h2>
+          <p>色や文字サイズなどの見た目は <code>assets/css/tokens.css</code> を書き換えるだけで全体に反映されます。</p>
+        </header>
+
+        <div class="grid">
+          <article class="card">
+            <h3>セマンティック HTML</h3>
+            <p>
+              <code>&lt;header&gt;</code>・<code>&lt;main&gt;</code>・<code>&lt;section&gt;</code>・<code>&lt;article&gt;</code>
+              など意味のあるタグを正しく使い、検索エンジンにもスクリーンリーダーにも伝わる構造にします。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>モダン CSS（@layer 設計）</h3>
+            <p>
+              CSS 変数（デザイントークン）とカスケードレイヤーを採用。後からスタイルを足しても優先順位が崩れにくく、
+              ライト／ダークモードにも自然に対応します。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>高速・軽量な配信</h3>
+            <p>
+              外部ライブラリへの依存をゼロに抑え、必要な JavaScript も最小限に限定。
+              Core Web Vitals を意識した表示速度の土台を備えています。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- よくある質問（JavaScript不要のネイティブ HTML アコーディオン例） -->
+    <section id="faq" class="section section--muted">
+      <div class="container container--narrow stack">
+        <header class="section__header">
+          <h2>よくある質問</h2>
+          <p><code>&lt;details name="faq"&gt;</code> を使うことで、JavaScript なしでも排他開閉するアコーディオンが作れます。</p>
+        </header>
+
+        <div class="faq">
+          <details name="faq" open>
+            <summary>最初にどこを書き換えればよいですか？</summary>
+            <p>
+              まずはこのファイル内の <code>{{SITE_NAME}}</code> や <code>{{SITE_URL}}</code> などのプレースホルダーを書き換え、
+              次に <code>assets/css/tokens.css</code> でブランドカラーやフォントを調整してください。
+            </p>
+          </details>
+
+          <details name="faq">
+            <summary>スマホ対応（レスポンシブ）はされていますか？</summary>
+            <p>
+              はい。画面幅に応じて文字サイズやカード列数が自動調整され、狭い画面ではヘッダーがメニューボタンに切り替わります。
+            </p>
+          </details>
+
+          <details name="faq">
+            <summary>画像を追加するときに気をつけることは？</summary>
+            <p>
+              <code>alt</code> 属性で画像の意味を説明し、<code>width</code> と <code>height</code> を必ず指定してください。
+              ファーストビュー外の画像には <code>loading="lazy"</code> を付けると表示が軽くなります。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- お問い合わせ導線（セクション例） -->
+    <section id="contact" class="section">
+      <div class="container container--narrow stack text-center">
+        <h2>お問い合わせ</h2>
+        <p>サービスやご相談に関するお問い合わせは、以下のボタンからお気軽にご連絡ください。</p>
+        <div>
+          <a class="button" href="mailto:{{CONTACT_EMAIL}}">メールで問い合わせる</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       フッター（法務リンク・コピーライト）
+       - 商用サイトではプライバシーポリシーや特定商取引法に基づく表記へのリンクを配置
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <nav aria-label="フッターナビゲーション">
+        <ul class="site-footer__links">
+          <li><a href="/privacy/">プライバシーポリシー</a></li>
+          <li><a href="/terms/">利用規約</a></li>
+        </ul>
+      </nav>
+      <p class="site-footer__copy">
+        &copy; {{START_YEAR}}&ndash;<span data-current-year>2026</span> {{SITE_NAME}}
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

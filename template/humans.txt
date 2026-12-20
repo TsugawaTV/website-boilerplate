@@ -1,0 +1,14 @@
+/* TEAM */
+    Author: {{AUTHOR_NAME}}
+    Site: {{SITE_URL}}/
+    Contact: {{CONTACT_EMAIL}}
+    Location: Japan
+
+/* THANKS */
+    Web Standards Community & You
+
+/* SITE */
+    Last update: {{LASTMOD_DATE}}
+    Language: Japanese
+    Standards: HTML Living Standard, CSS (Cascade Layers, Custom Properties), Vanilla JavaScript
+    Doctype: HTML5

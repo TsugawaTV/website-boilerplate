@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sitemap.xml（最小テンプレート）
+  - 公開ページが増えたら <url> ブロックを追加し、lastmod を最終更新日（YYYY-MM-DD）に更新する
+  - priority / changefreq は現在の Google では無視されるため省略するのがシンプルで推奨
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>{{SITE_URL}}/</loc>
+    <lastmod>{{LASTMOD_DATE}}</lastmod>
+  </url>
+</urlset>

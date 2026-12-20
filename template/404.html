@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ページが見つかりません (404) | {{SITE_NAME}}</title>
+  <meta name="description" content="お探しのページは移動または削除された可能性があります。">
+  <!-- 404ページは検索結果にインデックスさせない -->
+  <meta name="robots" content="noindex">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+
+  <!--
+    【重要】404ページは /foo/bar/not-found のような任意の階層から表示されるため、
+    CSS・アイコン・トップページへのリンクは必ずルート相対パス（"/"始まり）で記述する。
+  -->
+  <link rel="stylesheet" href="/assets/css/reset.css">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="/">{{SITE_NAME}}</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container container--narrow stack text-center">
+        <p class="hero__eyebrow">404 Not Found</p>
+        <h1 class="hero__title">お探しのページが見つかりませんでした</h1>
+        <p class="hero__lead">
+          URLが間違っているか、ページが移動・削除された可能性があります。<br>
+          トップページから目的のページをお探しください。
+        </p>
+        <div>
+          <a class="button" href="/">トップページへ戻る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__copy">&copy; {{START_YEAR}}&ndash;2026 {{SITE_NAME}}</p>
+    </div>
+  </footer>
+</body>
+</html>
